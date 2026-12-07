@@ -10,6 +10,10 @@ This feature changes a workflow file. Existing forks may need to use GitHub's **
 
 此功能本身会修改 workflow 文件。由于仓库令牌可能无权自动更新 workflow，现有 Fork 可能需要先在 GitHub 页面手动点击一次 **Sync fork**，保护机制才会正式生效。在发布第一项受保护的破坏性更新前，应先公告此次上线，并为用户预留同步新 workflow 的时间。
 
+To sync workflow changes automatically, set the `UPSTREAM_SYNC_TOKEN` Actions secret to a fine-grained token scoped to this fork with **Contents** and **Workflows** read/write. Without it, a workflow permission rejection is shown as a pending sync in the run summary. Review any compatibility notice before syncing manually.
+
+如需自动同步工作流变更，可将仅授权当前 Fork 的细粒度令牌设为 Actions Secret `UPSTREAM_SYNC_TOKEN`，并赋予 **Contents** 和 **Workflows** 的读写权限。缺少令牌且 GitHub 拒绝更新工作流文件时，本次运行摘要会标记同步待处理。手动同步前请先查看兼容性通知。
+
 ## Manifest format / 清单格式
 
 ```json
